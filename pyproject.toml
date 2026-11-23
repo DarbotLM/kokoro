@@ -74,5 +74,5 @@ include = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dayour/kokoro"
-Repository = "https://github.com/dayour/kokoro"
+Homepage = "https://github.com/DarbotLM/kokoro"
+Repository = "https://github.com/DarbotLM/kokoro"

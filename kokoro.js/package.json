@@ -60,10 +60,10 @@
     "README.md",
     "LICENSE"
   ],
-  "homepage": "https://github.com/dayour/kokoro",
+  "homepage": "https://github.com/DarbotLM/kokoro",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dayour/kokoro.git"
+    "url": "git+https://github.com/DarbotLM/kokoro.git"
   },
   "publishConfig": {
     "access": "public"

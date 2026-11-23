@@ -53,7 +53,7 @@ Follow the steps below to set up and run the application.
 ### 1. Clone the Repository
 
 ```sh
-git clone https://github.com/dayour/kokoro.git
+git clone https://github.com/DarbotLM/kokoro.git
 ```
 
 ### 2. Build the Dependencies

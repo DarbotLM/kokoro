@@ -1,7 +1,8 @@
 # kokoro
 
 [Complete speech-stack wiki](https://dayour.github.io/kokoro-onnx/kokoro/overview/) |
-[Fork releases](https://github.com/dayour/kokoro/releases)
+[Fork releases](https://github.com/DarbotLM/kokoro/releases) |
+[Latest Python 3.14 release](https://github.com/DarbotLM/kokoro/releases/tag/py314-2026.11.22)
 
 An inference library for [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
 
@@ -15,8 +16,8 @@ does not yet support Python 3.14; an unmodified upstream checkout is not a subst
 Clone the matching forks next to each other:
 
 ```powershell
-git clone https://github.com/dayour/misaki.git
-git clone https://github.com/dayour/kokoro.git
+git clone https://github.com/DarbotLM/misaki.git
+git clone https://github.com/DarbotLM/kokoro.git
 cd kokoro
 ```
 
@@ -52,7 +53,7 @@ same upstream phonemizer package, preventing overlapping module installations.
 Windows PyPI builds of PyTorch 2.14 are CPU-only. CUDA-enabled PyTorch builds
 come from the official PyTorch CUDA 13.0 index and require substantially more
 disk space; this checkout does not replace the system NVIDIA driver. The sibling
-[ONNX fork](https://github.com/dayour/kokoro-onnx) provides a separate CUDA 13
+[ONNX fork](https://github.com/DarbotLM/kokoro-onnx) provides a separate CUDA 13
 runtime installation through its `gpu` extra.
 
 ### Development checks
@@ -64,9 +65,12 @@ uv build
 ```
 
 The integration check downloads official model weights, a voice, and the spaCy
-English model. Normal tests do not download these assets. The original
-`test_custom_stft.py` suite has two pre-existing failures: reconstruction amplitude
-and non-hop-aligned output length. Those numerical issues are unchanged by this upgrade.
+English model. Normal tests do not download these assets. The real-valued
+`CustomSTFT` implementation used for ONNX lowering now preserves native
+reconstruction amplitude through one-sided inverse weights, squared-window
+overlap normalization, reflection padding, and explicit Nyquist handling.
+The `py314-2026.11.22` release contains that correction; the older
+`py314-2026.09.17` wheel remains an immutable prerelease snapshot.
 The ONNX example explicitly retains the legacy exporter because its dynamic axes
 and recurrent model are not a drop-in match for PyTorch's new default exporter.
 
