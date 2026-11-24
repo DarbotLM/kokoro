@@ -12,7 +12,7 @@ from kokoro.modules import CustomAlbert
 
 
 def test_local_misaki_is_installed():
-    assert version("misaki") == "0.9.4+py314.1"
+    assert version("misaki") == "0.9.4+py315.1"
 
 
 def test_albert_forward():
