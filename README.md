@@ -6,12 +6,12 @@
 
 An inference library for [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
 
-### Python 3.14 installation
+### Python 3.15.2 installation
 
-This checkout supports **CPython 3.14 only** (`>=3.14,<3.15`). Older Python versions
+This checkout supports **CPython 3.15.2 only** (`>=3.15,<3.16`). Older Python versions
 are no longer supported. It requires the matching, modified Misaki checkout at
-`..\misaki`, installed as `misaki==0.9.4+py314.1`. The published PyPI Misaki package
-does not yet support Python 3.14; an unmodified upstream checkout is not a substitute.
+`..\misaki`, installed as `misaki==0.9.4+py315.1`. The published PyPI Misaki package
+does not yet support Python 3.15.2; an unmodified upstream checkout is not a substitute.
 
 Clone the matching forks next to each other:
 
@@ -24,11 +24,11 @@ cd kokoro
 Then, from this repository:
 
 ```powershell
-uv sync --locked --python 3.14
+uv sync --locked --Python 3.15.2
 uv run --no-sync kokoro --text "Hello world." --output-file hello.wav
 ```
 
-Alternatively, install both local projects together into a Python 3.14 environment:
+Alternatively, install both local projects together into a Python 3.15.2 environment:
 
 ```powershell
 python -m pip install "../misaki[en]" "."
@@ -80,7 +80,7 @@ does not bundle Misaki or encode a machine-specific dependency path.
 > **Kokoro** is an open-weight TTS model with 82 million parameters. Despite its lightweight architecture, it delivers comparable quality to larger models while being significantly faster and more cost-efficient. With Apache-licensed weights, Kokoro can be deployed anywhere from production environments to personal projects.
 
 ### Usage
-After installing the local projects in a Python 3.14 notebook, install
+After installing the local projects in a Python 3.15.2 notebook, install
 `soundfile>=0.14.0` and run the following. [Listen to samples](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/SAMPLES.md).
 ```py
 !pip install -q "soundfile>=0.14.0"
@@ -102,7 +102,7 @@ for i, (gs, ps, audio) in enumerate(generator):
 Under the hood, `kokoro` uses [`misaki`](https://pypi.org/project/misaki/), a G2P library at https://github.com/hexgrad/misaki
 
 ### Advanced Usage
-Use a Python 3.14 notebook with the local Kokoro and Misaki projects installed.
+Use a Python 3.15.2 notebook with the local Kokoro and Misaki projects installed.
 ```py
 # 1️⃣ Install kokoro
 !pip install -q "soundfile>=0.14.0"
@@ -186,7 +186,7 @@ name: kokoro
 channels:
   - defaults
 dependencies:
-  - python=3.14
+  - python=3.15.2
   - libstdcxx~=12.4.0 # Needed to load espeak correctly. Try removing this if you're facing issues with Espeak fallback. 
   - pip:
       - "../misaki[en]"
