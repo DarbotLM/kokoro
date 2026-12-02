@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.32.0"]
+requires = ["hatchling>=1.33.0,<2"]
 build-backend = "hatchling.build"
 
 [project]
@@ -21,7 +21,7 @@ classifiers = [
 requires-python = ">=3.15,<3.16"
 dependencies = [
     "huggingface-hub>=2.4.0,<3",
-    "loguru>=0.7.3,<1",
+    "loguru>=0.8.0,<1",
     "misaki[en]==0.9.4+py315.2",
     "numpy>=2.5.5,<3",
     "torch>=2.15.0,<3",
@@ -31,10 +31,11 @@ dependencies = [
 [project.optional-dependencies]
 ja = ["misaki[ja]==0.9.4+py315.2"]
 zh = ["misaki[zh]==0.9.4+py315.2"]
+trf = ["misaki[trf]==0.9.4+py315.2"]
 
 [dependency-groups]
-dev = ["pytest>=9.1.1,<10"]
-demo = ["gradio>=6.27.0,<7", "spaces>=0.51.3,<1"]
+dev = ["pytest>=9.2.0,<10"]
+demo = ["gradio>=6.33.0,<7", "spaces>=0.51.3,<1"]
 export = [
     "onnx>=1.24.0,<2",
     "onnxruntime>=1.33.0,<2",

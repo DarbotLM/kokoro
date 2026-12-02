@@ -50,7 +50,7 @@ When updating an existing paired checkout from `phonemizer-fork`, include
 same upstream phonemizer package, preventing overlapping module installations.
 
 Windows PyPI builds of PyTorch 2.15 are CPU-only (`torch>=2.15.0`,
-`transformers>=5.24.1`, `huggingface-hub>=2.4.0`, `numpy>=2.5.5`). CUDA-enabled
+`transformers>=5.25.1`, `huggingface-hub>=2.5.0`, `numpy>=2.5.5`). CUDA-enabled
 PyTorch builds come from the official PyTorch CUDA 13.0 index and require
 substantially more disk space; this checkout does not replace the system NVIDIA
 driver. The `export` group uses native Python 3.15 `onnx>=1.24.0` and
