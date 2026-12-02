@@ -1,8 +1,8 @@
 # kokoro
 
-[Complete speech-stack wiki](https://dayour.github.io/kokoro-onnx/kokoro/overview/) |
+[Complete speech-stack wiki](https://darbotlm.github.io/kokoro-onnx/kokoro/overview/) |
 [Fork releases](https://github.com/DarbotLM/kokoro/releases) |
-[Latest Python 3.14 release](https://github.com/DarbotLM/kokoro/releases/tag/py314-2026.11.22)
+[Latest Python 3.15.2 release](https://github.com/DarbotLM/kokoro/releases/tag/py315-2026.12.02)
 
 An inference library for [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
 
@@ -24,7 +24,7 @@ cd kokoro
 Then, from this repository:
 
 ```powershell
-uv sync --locked --Python 3.15.2
+uv sync --locked --python 3.15.2
 uv run --no-sync kokoro --text "Hello world." --output-file hello.wav
 ```
 
@@ -50,9 +50,12 @@ When updating an existing paired checkout from `phonemizer-fork`, include
 `--reinstall-package phonemizer` in `uv sync`. Misaki and Kokoro ONNX now use the
 same upstream phonemizer package, preventing overlapping module installations.
 
-Windows PyPI builds of PyTorch 2.14 are CPU-only. CUDA-enabled PyTorch builds
-come from the official PyTorch CUDA 13.0 index and require substantially more
-disk space; this checkout does not replace the system NVIDIA driver. The sibling
+Windows PyPI builds of PyTorch 2.15 are CPU-only (`torch>=2.15.0`,
+`transformers>=5.24.1`, `huggingface-hub>=2.4.0`, `numpy>=2.5.5`). CUDA-enabled
+PyTorch builds come from the official PyTorch CUDA 13.0 index and require
+substantially more disk space; this checkout does not replace the system NVIDIA
+driver. The `export` group uses native Python 3.15 `onnx>=1.24.0` and
+`onnxruntime>=1.33.0` (`cp315` wheels from `DarbotLM/fonnx`). The sibling
 [ONNX fork](https://github.com/DarbotLM/kokoro-onnx) provides a separate CUDA 13
 runtime installation through its `gpu` extra.
 
