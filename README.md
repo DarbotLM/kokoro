@@ -68,12 +68,13 @@ uv build
 ```
 
 The integration check downloads official model weights, a voice, and the spaCy
-English model. Normal tests do not download these assets. The real-valued
-`CustomSTFT` implementation used for ONNX lowering now preserves native
-reconstruction amplitude through one-sided inverse weights, squared-window
-overlap normalization, reflection padding, and explicit Nyquist handling.
-The `py314-2026.11.22` release contains that correction; the older
-`py314-2026.09.17` wheel remains an immutable prerelease snapshot.
+English model. Normal tests do not download these assets. The real-valued `CustomSTFT` implementation used for ONNX lowering preserves
+native reconstruction amplitude through one-sided inverse weights,
+squared-window overlap normalization, reflection padding, and explicit Nyquist
+handling. The current **`py315-2026.12.02`** Python 3.15.2 release ships this
+fix paired with `DarbotLM/fonnx` (`onnxruntime 1.33.0` + `onnx 1.24.0` `cp315`),
+`DarbotLM/misaki`, `DarbotLM/kokoro-onnx`, and `DarbotLM/gen-audio v0.8.0`
+(earlier `py314-*` tags remain immutable Python 3.14 archive snapshots).
 The ONNX example explicitly retains the legacy exporter because its dynamic axes
 and recurrent model are not a drop-in match for PyTorch's new default exporter.
 
