@@ -35,7 +35,7 @@ trf = ["misaki[trf]==0.9.4+py315.2"]
 
 [dependency-groups]
 dev = ["pytest>=9.2.0,<10"]
-demo = ["gradio>=6.33.0,<7", "spaces>=0.51.3,<1"]
+demo = ["gradio>=6.33.0,<7", "spaces>=0.53.0,<1"]
 export = [
     "onnx>=1.24.0,<2",
     "onnxruntime>=1.33.0,<2",
