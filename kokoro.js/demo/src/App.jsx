@@ -142,88 +142,120 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-linear-to-br from-gray-900 to-gray-700 flex flex-col items-center justify-center p-4 overflow-hidden font-sans">
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{
-          opacity: status === "loading" || status === "failed" ? 1 : 0,
-        }}
-        transition={{ duration: 0.5 }}
-        className="absolute w-screen h-screen justify-center flex flex-col items-center z-10 bg-gray-800/95 backdrop-blur-md"
-        style={{
-          pointerEvents:
-            status === "loading" || status === "failed" ? "auto" : "none",
-        }}
-        aria-hidden={status !== "loading" && status !== "failed"}
-      >
-        <div className="w-[250px] h-[250px] border-4 border-white shadow-[0_0_0_5px_#4973ff] rounded-full overflow-hidden">
-          <div className="loading-wave"></div>
+    <div className="studio-shell">
+      <header className="studio-navbar">
+        <div className="studio-brand">
+          <span>Kokoro TTS</span>
+          <span className="studio-badge">0.9.4 · WebGPU / WASM</span>
         </div>
-        <p
-          role={error ? "alert" : "status"}
-          className={`text-3xl my-5 text-center ${error ? "text-red-500" : "text-white"}`}
-        >
-          {error ?? loadingMessage}
-        </p>
-        {status === "failed" && (
-          <button
-            type="button"
-            onClick={retryLoading}
-            className="text-white underline"
+        <nav className="studio-nav-links" aria-label="DarbotLM links">
+          <a
+            href="https://darbotlm.github.io/Yumlog/"
+            target="_blank"
+            rel="noreferrer"
           >
-            Retry loading
-          </button>
-        )}
-      </motion.div>
+            Yumlog Studio
+          </a>
+          <a
+            href="https://github.com/DarbotLM/kokoro"
+            target="_blank"
+            rel="noreferrer"
+          >
+            DarbotLM/kokoro
+          </a>
+          <a
+            href="https://github.com/DarbotLM/kokoro-onnx"
+            target="_blank"
+            rel="noreferrer"
+          >
+            kokoro-onnx
+          </a>
+          <a
+            href="https://github.com/DarbotLM/gen-audio"
+            target="_blank"
+            rel="noreferrer"
+          >
+            gen-audio
+          </a>
+        </nav>
+      </header>
 
-      <div className="max-w-3xl w-full space-y-8 relative z-[2]">
-        <div className="text-center">
-          <h1 className="text-5xl font-extrabold text-gray-100 mb-2 drop-shadow-lg font-heading">
-            Kokoro Text-to-Speech
-          </h1>
-          <p className="text-2xl text-gray-300 font-semibold font-subheading">
-            Powered by&nbsp;
-            <a
-              href="https://github.com/hexgrad/kokoro"
-              target="_blank"
-              rel="noreferrer"
-              className="underline"
+      <main className="studio-main">
+        <div className="studio-status-bar" role={error ? "alert" : "status"}>
+          <div className="flex items-center gap-3">
+            {status === "loading" || status === "running" ? (
+              <span className="studio-pulse" aria-hidden="true" />
+            ) : null}
+            <span
+              style={{
+                color: error
+                  ? "var(--studio-danger)"
+                  : status === "ready"
+                    ? "var(--studio-accent)"
+                    : "var(--studio-text)",
+              }}
             >
-              Kokoro
-            </a>
-            &nbsp;and&nbsp;
-            <a
-              href="https://huggingface.co/docs/transformers.js"
-              target="_blank"
-              rel="noreferrer"
-              className="underline"
+              {error ??
+                (status === "ready"
+                  ? `READY · ${voices ? Object.keys(voices).length : 0} voices loaded`
+                  : status === "running"
+                    ? `SYNTHESIZING · voice=${selectedSpeaker}`
+                    : loadingMessage)}
+            </span>
+          </div>
+          {status === "failed" && (
+            <button
+              type="button"
+              onClick={retryLoading}
+              className="studio-secondary-btn"
             >
-              <img
-                width="40"
-                src="hf-logo.svg"
-                alt=""
-                className="inline translate-y-[-2px] me-1"
-              ></img>
-              Transformers.js
-            </a>
-          </p>
+              Retry loading
+            </button>
+          )}
         </div>
-        <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-lg p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && status === "ready" && (
-              <p role="alert" className="text-white">
-                {error}
-              </p>
-            )}
+
+        <motion.section
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+          className="studio-card"
+        >
+          <div className="studio-card-header">
+            <div>
+              <p className="studio-eyebrow">DARBOTLM SPEECH WORKBENCH</p>
+              <h1 style={{ fontSize: "18px", fontWeight: 650 }}>
+                Kokoro-82M Browser Speech Synthesis
+              </h1>
+            </div>
+            <span
+              style={{
+                fontSize: "12px",
+                color: "var(--studio-muted)",
+                fontFamily: "var(--studio-font-mono)",
+              }}
+            >
+              React 19.3 · Vite 8.4 · Motion 14
+            </span>
+          </div>
+
+          <form onSubmit={handleSubmit} className="studio-card-body">
+            <label
+              htmlFor="kokoro-input"
+              className="studio-eyebrow"
+              style={{ color: "var(--studio-muted)" }}
+            >
+              INPUT TEXT
+            </label>
             <textarea
+              id="kokoro-input"
               aria-label="Text to speak"
               placeholder="Enter text..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              className="w-full min-h-[100px] max-h-[300px] bg-gray-700/50 backdrop-blur-sm border-2 border-gray-600 rounded-xl resize-y text-gray-100 placeholder-gray-400 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              rows={Math.min(8, inputText.split("\n").length)}
+              className="studio-input min-h-[120px] max-h-[320px] resize-y"
+              rows={Math.min(8, Math.max(4, inputText.split("\n").length))}
             />
-            <div className="flex flex-col items-center space-y-4">
+            <div className="studio-controls-row">
               <select
                 aria-label="Voice"
                 value={selectedSpeaker}
@@ -235,62 +267,72 @@ export default function App() {
                     );
                   }
                 }}
-                className="w-full bg-gray-700/50 backdrop-blur-sm border-2 border-gray-600 rounded-xl text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="studio-input"
               >
-                {(voices ? Object.entries(voices) : []).map(([id, voice]) => (
-                  <option key={id} value={id}>
-                    {voice.name} (
-                    {voice.language === "en-us" ? "American" : "British"}{" "}
-                    {voice.gender})
-                  </option>
-                ))}
+                {voices ? (
+                  Object.entries(voices).map(([id, voice]) => (
+                    <option key={id} value={id}>
+                      {voice.name} (
+                      {voice.language === "en-us" ? "American" : "British"}{" "}
+                      {voice.gender})
+                    </option>
+                  ))
+                ) : (
+                  <option value={selectedSpeaker}>{selectedSpeaker}</option>
+                )}
               </select>
               <button
                 type="submit"
-                className="inline-flex justify-center items-center px-6 py-2 text-lg font-semibold bg-linear-to-t from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-colors duration-300 rounded-xl text-white disabled:opacity-50"
+                className="studio-primary-btn"
                 disabled={status !== "ready" || inputText.trim() === ""}
               >
-                {status === "running" ? "Generating..." : "Generate"}
+                {status === "running" ? "Generating..." : "Generate speech"}
               </button>
             </div>
           </form>
-        </div>
+        </motion.section>
 
         {results.length > 0 && (
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="max-h-[250px] overflow-y-auto px-2 mt-4 space-y-6 relative z-[2]"
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="studio-card"
           >
-            <button
-              type="button"
-              onClick={clearResults}
-              className="text-white underline"
-            >
-              Clear results
-            </button>
-            {results.map((result, i) => (
-              <div key={result.src}>
-                <div className="text-white bg-gray-800/70 backdrop-blur-sm border border-gray-700 rounded-lg p-4 z-10">
-                  <span className="absolute right-5 font-bold">
-                    #{results.length - i}
-                  </span>
-                  <p className="mb-3 max-w-[95%]">{result.text}</p>
+            <div className="studio-card-header">
+              <div>
+                <p className="studio-eyebrow">GENERATED CLIPS</p>
+                <h2 style={{ fontSize: "16px", fontWeight: 650 }}>
+                  Session Audio Output ({results.length})
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={clearResults}
+                className="studio-secondary-btn"
+              >
+                Clear results
+              </button>
+            </div>
+            <div className="studio-card-body">
+              {results.map((result, i) => (
+                <article key={result.src} className="studio-result-item">
+                  <div className="studio-result-meta">
+                    <span>CLIP #{results.length - i}</span>
+                    <span>24 kHz WAV</span>
+                  </div>
+                  <p style={{ fontSize: "14px", lineHeight: 1.6 }}>
+                    {result.text}
+                  </p>
                   <audio controls src={result.src} className="w-full">
                     Your browser does not support the audio element.
                   </audio>
-                </div>
-              </div>
-            ))}
-          </motion.div>
+                </article>
+              ))}
+            </div>
+          </motion.section>
         )}
-      </div>
-
-      <div className="bg-[#015871] pointer-events-none absolute left-0 w-full h-[5%] bottom-[-50px]">
-        <div className="wave"></div>
-        <div className="wave"></div>
-      </div>
+      </main>
     </div>
   );
 }
