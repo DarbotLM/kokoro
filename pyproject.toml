@@ -45,9 +45,6 @@ export = [
     "scipy>=1.18.1,<2",
 ]
 
-[tool.uv]
-find-links = ["../dist/wheels-cp315"]
-
 [tool.uv.sources]
 misaki = { path = "../misaki", editable = true }
 
