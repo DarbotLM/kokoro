@@ -1,4 +1,5 @@
 from importlib.metadata import version
+from packaging.version import Version
 import wave
 
 import numpy as np
@@ -12,7 +13,7 @@ from kokoro.modules import CustomAlbert
 
 
 def test_local_misaki_is_installed():
-    assert version("misaki") == "0.9.4+py315.2"
+    assert Version("0.9.5") <= Version(version("misaki")) < Version("0.10")
 
 
 def test_albert_forward():

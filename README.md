@@ -10,7 +10,7 @@ An inference library for [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)
 
 This checkout supports **CPython 3.15.2 only** (`>=3.15,<3.16`). Older Python versions
 are no longer supported. It pairs with [`DarbotLM/misaki`](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.12.02)
-(`misaki==0.9.4+py315.2`, sibling checkout at `..\misaki`), built natively for Python 3.15.2.
+(`misaki>=0.9.5,<0.10`, sibling checkout at `..\misaki`), built natively for Python 3.15.2.
 
 Clone the matching forks next to each other:
 
@@ -72,7 +72,7 @@ native reconstruction amplitude through one-sided inverse weights,
 squared-window overlap normalization, reflection padding, and explicit Nyquist
 handling. The current **`py315-2026.12.02`** Python 3.15.2 release ships this
 fix paired with `DarbotLM/fonnx` (`onnxruntime 1.33.0` + `onnx 1.24.0` `cp315`),
-`DarbotLM/misaki` (`0.9.4+py315.2`), `DarbotLM/kokoro-onnx`, and `DarbotLM/gen-audio v0.8.0`.
+`DarbotLM/misaki` (`0.9.5`), `DarbotLM/kokoro-onnx`, and `DarbotLM/gen-audio v0.8.0`.
 The ONNX example explicitly retains the legacy exporter because its dynamic axes
 and recurrent model are not a drop-in match for PyTorch's new default exporter.
 
