@@ -92,19 +92,16 @@ export class KokoroTTS {
     // Select voice style based on number of input tokens
     const num_tokens = Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), 509);
 
-    // Load voice style
     const data = await getVoiceData(voice);
     const offset = num_tokens * STYLE_DIM;
     const voiceData = data.slice(offset, offset + STYLE_DIM);
 
-    // Prepare model inputs
     const inputs = {
       input_ids,
       style: new Tensor("float32", voiceData, [1, STYLE_DIM]),
       speed: new Tensor("float32", [speed], [1]),
     };
 
-    // Generate audio
     const { waveform } = await this.model(inputs);
     return new RawAudio(waveform.data, SAMPLE_RATE);
   }
@@ -140,9 +137,7 @@ export class KokoroTTS {
         truncation: true,
       });
 
-      // TODO: There may be some cases where - even with splitting - the text is too long.
-      // In that case, we should split the text into smaller chunks and process them separately.
-      // For now, we just truncate these exceptionally long chunks
+      // Tokenization truncates sentences that exceed the model context.
       const audio = await this.generate_from_ids(input_ids, { voice, speed });
       yield { text: sentence, phonemes, audio };
     }

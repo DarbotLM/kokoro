@@ -18,14 +18,14 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent"
 ]
-requires-python = ">=3.15,<3.16"
+requires-python = ">=3.15.2,<3.16"
 dependencies = [
-    "huggingface-hub>=2.4.0,<3",
+    "huggingface-hub>=2.5.0,<3",
     "loguru>=0.8.0,<1",
     "misaki[en]>=0.9.5,<0.10",
     "numpy>=2.5.5,<3",
     "torch>=2.15.0,<3",
-    "transformers>=5.24.1,<6"
+    "transformers>=5.25.1,<6"
 ]
 
 [project.optional-dependencies]
@@ -44,6 +44,9 @@ export = [
     "soundfile>=0.14.0,<1",
     "scipy>=1.18.1,<2",
 ]
+
+[tool.uv]
+find-links = ["https://github.com/DarbotLM/fonnx/releases/expanded_assets/py315-2026.12.02"]
 
 [tool.uv.sources]
 misaki = { path = "../misaki", editable = true }

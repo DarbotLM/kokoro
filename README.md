@@ -8,7 +8,7 @@ An inference library for [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)
 
 ### Python 3.15.2 installation
 
-This checkout supports **CPython 3.15.2 only** (`>=3.15,<3.16`). Older Python versions
+This checkout supports **CPython 3.15.2 and later 3.15 patches** (`>=3.15.2,<3.16`). Older Python versions
 are no longer supported. It pairs with [`DarbotLM/misaki`](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.12.02)
 (`misaki>=0.9.5,<0.10`, sibling checkout at `..\misaki`), built natively for Python 3.15.2.
 
@@ -23,7 +23,7 @@ cd kokoro
 Then, from this repository:
 
 ```powershell
-uv sync --locked --python 3.15.2
+uv sync --locked --python 3.15
 uv run --no-sync kokoro --text "Hello world." --output-file hello.wav
 ```
 
@@ -49,14 +49,14 @@ When updating an existing paired checkout from `phonemizer-fork`, include
 `--reinstall-package phonemizer` in `uv sync`. Misaki and Kokoro ONNX now use the
 same upstream phonemizer package, preventing overlapping module installations.
 
-Windows PyPI builds of PyTorch 2.15 are CPU-only (`torch>=2.15.0`,
+The local Windows build uses PyTorch 2.15 on CPU (`torch>=2.15.0`,
 `transformers>=5.25.1`, `huggingface-hub>=2.5.0`, `numpy>=2.5.5`). CUDA-enabled
 PyTorch builds come from the official PyTorch CUDA 13.0 index and require
 substantially more disk space; this checkout does not replace the system NVIDIA
 driver. The `export` group uses native Python 3.15 `onnx>=1.24.0` and
 `onnxruntime>=1.33.0` (`cp315` wheels from `DarbotLM/fonnx`). The sibling
-[ONNX fork](https://github.com/DarbotLM/kokoro-onnx) provides a separate CUDA 13
-runtime installation through its `gpu` extra.
+[ONNX fork](https://github.com/DarbotLM/kokoro-onnx) declares a separate `gpu` extra;
+its native CPython 3.15 GPU wheels must be built before that extra can resolve.
 
 ### Development checks
 
