@@ -348,7 +348,7 @@ dependencies = [
     { name = "regex" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/curated_tokenizers-0.0.9-cp315-cp315-win_amd64.whl", hash = "sha256:95cb2b0d30472e2fb71871b5f7b44c9e600cd5af00de1bd9888c6190f6340d50", size = 803752 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/curated_tokenizers-0.0.9-cp315-cp315-win_amd64.whl" },
 ]
 
 [[package]]
@@ -359,7 +359,7 @@ dependencies = [
     { name = "torch" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/curated_transformers-0.1.1-py2.py3-none-any.whl", hash = "sha256:ab5be2b31b39893cb5ffbc12de45db8c51e9c3e257dccfb44ab9f10ee5c1df51", size = 26003 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/curated_transformers-0.1.1-py2.py3-none-any.whl" },
 ]
 
 [[package]]
@@ -753,7 +753,7 @@ wheels = [
 
 [[package]]
 name = "kokoro"
-version = "0.9.4"
+version = "0.9.5"
 source = { editable = "." }
 dependencies = [
     { name = "huggingface-hub" },
@@ -900,7 +900,7 @@ wheels = [
 
 [[package]]
 name = "misaki"
-version = "0.9.5"
+version = "0.9.6"
 source = { editable = "../misaki" }
 dependencies = [
     { name = "addict" },
@@ -958,8 +958,8 @@ requires-dist = [
     { name = "jamo", marker = "extra == 'ko'", specifier = ">=0.4.1,<1" },
     { name = "jieba", marker = "extra == 'zh'", specifier = ">=0.42.1,<1" },
     { name = "mecab-python3", marker = "python_full_version < '3.15' and extra == 'ko'", specifier = ">=1.0.12,<2" },
-    { name = "misaki", extras = ["en"], marker = "extra == 'trf'", specifier = "==0.9.5" },
-    { name = "misaki", extras = ["en"], marker = "extra == 'vi'", specifier = "==0.9.5" },
+    { name = "misaki", extras = ["en"], marker = "extra == 'trf'", specifier = "==0.9.6" },
+    { name = "misaki", extras = ["en"], marker = "extra == 'vi'", specifier = "==0.9.6" },
     { name = "nltk", marker = "extra == 'ko'", specifier = ">=3.10.4,<4" },
     { name = "num2words", marker = "extra == 'en'", specifier = ">=0.5.14,<1" },
     { name = "numpy", marker = "extra == 'en'", specifier = ">=2.5.5,<3" },
@@ -1255,8 +1255,8 @@ dependencies = [
     { name = "protobuf" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnx-1.24.0-cp315-cp315-win_amd64.whl", hash = "sha256:9633f45624b31e56dcd016fd14024e2d2c7ab9282fdbe8884beed3573ba9269b", size = 3384467 },
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnx-1.24.0-cp315-cp315t-win_amd64.whl", hash = "sha256:3cb1403d816dbaa478d1d19bbd2b14fe04b3b289a4084637b32cd6a2747598c5", size = 3393717 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnx-1.24.0-cp315-cp315-win_amd64.whl" },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnx-1.24.0-cp315-cp315t-win_amd64.whl" },
 ]
 
 [[package]]
@@ -1283,8 +1283,8 @@ dependencies = [
     { name = "protobuf" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnxruntime-1.33.0-cp315-cp315-win_amd64.whl", hash = "sha256:6880e7000f5527ea4902b96aeb50e64e085efc0334f4e37423dc01cce1d1da2b", size = 16908221 },
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnxruntime-1.33.0-cp315-cp315t-win_amd64.whl", hash = "sha256:88e4479870317a9e29d55e81bb72552aefb63e99516c8ebc4fbc2e4414642a21", size = 16969224 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnxruntime-1.33.0-cp315-cp315-win_amd64.whl" },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/onnxruntime-1.33.0-cp315-cp315t-win_amd64.whl" },
 ]
 
 [[package]]
@@ -1415,6 +1415,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz", hash = "sha256:6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c", size = 1934348, upload-time = "2026-11-02T20:34:27.738Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl", hash = "sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13", size = 1950951, upload-time = "2026-11-02T20:34:25.728Z" },
+]
+
+[[package]]
+name = "plac"
+version = "1.4.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/5f/40553c01a1d1424118196e7c29defe40715fd5f56939b9c824aa480112cd/plac-1.4.7.tar.gz", hash = "sha256:957ffbab8ea8ab8c0b9f2694daa2a95f3560151cd162bcbc91e97ff94d45c4f9", size = 39095, upload-time = "2026-09-07T15:06:57.54Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/14/f1/405c082aeb4ec5ec0744d1e059d9da9530bb7aaa8fd5dafae97706a2cfcd/plac-1.4.7-py2.py3-none-any.whl", hash = "sha256:8af4bcd5d52e06c31fab641bffb7040d0eb0e579e2f70a4d2e87af5eed0612ea", size = 22001, upload-time = "2026-09-07T15:06:56.691Z" },
 ]
 
 [[package]]
@@ -1925,7 +1934,7 @@ dependencies = [
     { name = "weasel" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/spacy-3.8.20-cp315-cp315-win_amd64.whl", hash = "sha256:3390e6b75e2ca3d2ee5b0d7076faf2f0a4e5793fbb94354398be504fad058290", size = 15052282 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/spacy-3.8.20-cp315-cp315-win_amd64.whl" },
 ]
 
 [[package]]
@@ -1938,7 +1947,7 @@ dependencies = [
     { name = "torch" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/spacy_curated_transformers-0.3.1-py2.py3-none-any.whl", hash = "sha256:09d66f22b7480e7bf194d03fba7420461dbbc0a3d52ae60f2b3d067a94606c93", size = 260123 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/spacy_curated_transformers-0.3.1-py2.py3-none-any.whl" },
 ]
 
 [[package]]
@@ -2032,7 +2041,7 @@ dependencies = [
     { name = "mpmath" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/sympy-1.14.0-py3-none-any.whl", hash = "sha256:319bd33e79c97da9fc8fe5c78fb39e8389a12bf47df42b99b47f5761ce95eb67", size = 6311897 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/sympy-1.14.0-py3-none-any.whl" },
 ]
 
 [[package]]
@@ -2054,7 +2063,7 @@ dependencies = [
     { name = "wasabi" },
 ]
 wheels = [
-    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/thinc-10.0.0-cp315-cp315-win_amd64.whl", hash = "sha256:a6f7a2c83dc96bd1ed9967372245b193a92bae587ea9a39cf28f4ddf83022a2d", size = 1798884 },
+    { url = "https://github.com/DarbotLM/fonnx/releases/download/py315-2026.12.02/thinc-10.0.0-cp315-cp315-win_amd64.whl" },
 ]
 
 [[package]]
@@ -2086,11 +2095,11 @@ wheels = [
 
 [[package]]
 name = "tomlkit"
-version = "0.15.3"
+version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz", hash = "sha256:b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81", size = 204435, upload-time = "2026-11-24T07:21:10.422Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/af/14b24e41977adb296d6bd1fb59402cf7d60ce364f90c890bd2ec65c43b5a/tomlkit-0.14.0.tar.gz", hash = "sha256:cf00efca415dbd57575befb1f6634c4f42d2d87dbba376128adb42c121b87064", size = 187167, upload-time = "2026-01-13T01:14:53.304Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl", hash = "sha256:a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1", size = 55467, upload-time = "2026-11-24T07:21:11.239Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/11/87d6d29fb5d237229d67973a6c9e06e048f01cf4994dee194ab0ea841814/tomlkit-0.14.0-py3-none-any.whl", hash = "sha256:592064ed85b40fa213469f81ac584f67a4f2992509a7c3ea2d632208623a3680", size = 39310, upload-time = "2026-01-13T01:14:51.965Z" },
 ]
 
 [[package]]
@@ -2226,6 +2235,12 @@ wheels = [
 name = "unidic"
 version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "plac" },
+    { name = "requests" },
+    { name = "tqdm" },
+    { name = "wasabi" },
+]
 sdist = { url = "https://files.pythonhosted.org/packages/5a/09/271dfbf8d5b56adddc70e30fa94249f5d3ab35f615bf278d65258045564a/unidic-1.1.0.tar.gz", hash = "sha256:0ab91c05de342c84d2a6314901fd3afb9061ecd7534dd4a0431dccbb87d921b7", size = 7688, upload-time = "2021-10-10T08:56:44.301Z" }
 
 [[package]]

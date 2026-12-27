@@ -146,7 +146,7 @@ export default function App() {
       <header className="studio-navbar">
         <div className="studio-brand">
           <span>Kokoro TTS</span>
-          <span className="studio-badge">0.9.4 · WebGPU / WASM</span>
+          <span className="studio-badge">0.9.5 · WebGPU / WASM</span>
         </div>
         <nav className="studio-nav-links" aria-label="DarbotLM links">
           <a
