@@ -9,9 +9,7 @@ export default function App() {
   const [inputText, setInputText] = useState(
     "Life is like a box of chocolates. You never know what you're gonna get.",
   );
-  const [selectedSpeaker, setSelectedSpeaker] = useState(
-    /** @type {import("./messages.js").VoiceId} */ ("af_heart"),
-  );
+  const [selectedSpeaker, setSelectedSpeaker] = useState("af_heart");
 
   const [voices, setVoices] = useState(
     /** @type {import("./messages.js").Voices | null} */ (null),
@@ -136,7 +134,7 @@ export default function App() {
     const request = {
       type: "generate",
       text,
-      voice: selectedSpeaker,
+      voice: /** @type {import("./messages.js").VoiceId} */ (selectedSpeaker),
     };
     workerRef.current.postMessage(request);
   };
@@ -146,7 +144,7 @@ export default function App() {
       <header className="studio-navbar">
         <div className="studio-brand">
           <span>Kokoro TTS</span>
-          <span className="studio-badge">0.9.5 · WebGPU / WASM</span>
+          <span className="studio-badge">0.9.6 · WebGPU / WASM</span>
         </div>
         <nav className="studio-nav-links" aria-label="DarbotLM links">
           <a
@@ -262,17 +260,15 @@ export default function App() {
                 onChange={(e) => {
                   const voice = e.target.value;
                   if (voices && Object.hasOwn(voices, voice)) {
-                    setSelectedSpeaker(
-                      /** @type {import("./messages.js").VoiceId} */ (voice),
-                    );
+                    setSelectedSpeaker(voice);
                   }
                 }}
                 className="studio-input"
               >
                 {voices ? (
                   Object.entries(voices).map(([id, voice]) => (
-                    <option key={id} value={id}>
-                      {voice.name} (
+                    <option key={String(id)} value={String(id)}>
+                      {String(voice.name)} (
                       {voice.language === "en-us" ? "American" : "British"}{" "}
                       {voice.gender})
                     </option>
